@@ -1,0 +1,88 @@
+<!-- Avisa al navegador que usamos HTML5 moderno -->
+<!DOCTYPE html>
+<!-- Abre el documento y avisa que el texto visible está en inglés ("en") -->
+<html lang="en">
+<head>
+  <!-- Permite mostrar letras especiales como "België", "Åland" o "Brasília" de tus imágenes sin errores -->
+  <meta charset="UTF-8">
+  <!-- Hace que la página se ajuste al ancho de celulares y computadoras (Responsive Design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que se lee en la pestaña del navegador -->
+  <title>Where in the world?</title>
+  <!-- Conecta este archivo HTML con nuestro archivo de diseño separado (styles.css) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra superior presente en las 8 imágenes adjuntas -->
+  <header class="header">
+    <!-- Caja interna que alinea el título a la izquierda y el botón de tema a la derecha -->
+    <div class="container header-content">
+      <!-- Título principal exacto de las imágenes adjuntas -->
+      <h1 class="logo">Where in the world?</h1>
+      <!-- Botón para cambiar entre modo claro y oscuro; aria-label ayuda a personas ciegas (Accessibility) -->
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+        <!-- Luna y texto "Dark Mode" exactamente igual que en las imágenes adjuntas -->
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-text">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Área principal donde ocurre toda la acción -->
+  <main class="container">
+
+    <!-- VISTA 1: Pantalla de inicio (Home) -->
+    <section id="home-view" aria-label="Countries overview">
+      <!-- Barra con el buscador a la izquierda y el filtro de región a la derecha -->
+      <div class="controls">
+        <!-- Caja blanca/oscura del buscador -->
+        <div class="search-box">
+          <!-- Ícono de lupa decorativo; aria-hidden lo oculta para lectores de pantalla -->
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <!-- Campo de texto para escribir el país; texto de ayuda exacto de las imágenes 5 y 6 -->
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search for a country..." 
+            aria-label="Search for a country"
+          >
+        </div>
+
+        <!-- Caja del menú desplegable de regiones (exacto a las imágenes 5, 6, 10 y 11) -->
+        <div class="filter-box">
+          <!-- Selector desplegable accesible por teclado -->
+          <select id="region-filter" aria-label="Filter by Region">
+            <!-- Opción inicial vacía para mostrar todos los países -->
+            <option value="">Filter by Region</option>
+            <!-- Las 5 regiones exactas que aparecen en el menú abierto de tus imágenes -->
+            <option value="Africa">Africa</option>
+            <option value="Americas">America</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Mensaje informativo mientras descargan los países o si hay error -->
+      <p id="status-message" class="status-msg" role="status">Loading countries...</p>
+
+      <!-- Cuadrícula vacía que JavaScript llenará con las tarjetas de todos los países -->
+      <div id="countries-grid" class="countries-grid"></div>
+    </section>
+
+    <!-- VISTA 2: Pantalla de detalles de un país (empieza oculta con la clase "hidden") -->
+    <section id="detail-view" class="hidden" aria-label="Country details">
+      <!-- Botón de regreso exacto a las imágenes 3, 4, 8 y 9 ("← Back") -->
+      <button id="back-btn" class="back-btn" type="button">← Back</button>
+      <!-- Contenedor vacío donde JavaScript dibujará la bandera grande, las 2 columnas de datos y los vecinos -->
+      <div id="country-detail-content" class="detail-content"></div>
+    </section>
+
+  </main>
+
+  <!-- Conecta el archivo de lógica (script.js) al final para que cargue después de dibujar el HTML -->
+  <script src="script.js"></script>
+</body>
+</html>

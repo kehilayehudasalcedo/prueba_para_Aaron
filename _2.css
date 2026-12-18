@@ -1,0 +1,309 @@
+/* Colores del Modo Claro (como en desktop-design-home-light.jpg y detail-light.jpg) */
+:root {
+  /* Fondo gris muy claro de la pantalla */
+  --bg-color: #fafafa;
+  /* Fondo blanco puro de tarjetas, barra superior y botones */
+  --element-bg: #ffffff;
+  /* Color de letra casi negro */
+  --text-color: #111517;
+  /* Color gris suave para el texto dentro del buscador */
+  --input-color: #858585;
+  /* Sombra ligera alrededor de cajas y botones */
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.06);
+}
+
+/* Colores del Modo Oscuro (como en desktop-design-home-dark.jpg y detail-dark.jpg) */
+body.dark-mode {
+  /* Fondo azul oscuro profundo */
+  --bg-color: #202c37;
+  /* Fondo azul grisáceo para tarjetas, barra superior y botones */
+  --element-bg: #2b3945;
+  /* Letras blancas */
+  --text-color: #ffffff;
+  /* Texto blanco dentro del buscador */
+  --input-color: #ffffff;
+  /* Sombra más oscura para dar profundidad */
+  --shadow: 0 2px 9px rgba(0, 0, 0, 0.25);
+}
+
+/* Evita que los rellenos internos deformen el ancho de las cajas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Configuración base de toda la página */
+body {
+  /* Tipografía limpia y fácil de leer */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Usa la variable de color de fondo (claro u oscuro) */
+  background-color: var(--bg-color);
+  /* Usa la variable de color de letra */
+  color: var(--text-color);
+  /* Suaviza el cambio de colores al tocar el botón de tema */
+  transition: background-color 0.2s ease, color 0.2s ease;
+  line-height: 1.5;
+}
+
+/* Contenedor centrado para alinear toda la página */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Barra superior blanca/oscura */
+.header {
+  background-color: var(--element-bg);
+  box-shadow: var(--shadow);
+  padding: 24px 0;
+  margin-bottom: 44px;
+}
+
+/* Acomoda el título a la izquierda y el botón de tema a la derecha */
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Estilo del título "Where in the world?" */
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+/* Estilo del botón "Dark Mode" */
+.theme-btn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* Efecto visual al pasar el ratón o navegar con teclado (requisito: hover and focus states) */
+.theme-btn:hover,
+.theme-btn:focus {
+  background-color: rgba(133, 133, 133, 0.15);
+  outline: 2px solid var(--text-color);
+}
+
+/* Contenedor del buscador y el filtro de región */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-bottom: 44px;
+}
+
+/* Caja del buscador */
+.search-box {
+  background-color: var(--element-bg);
+  box-shadow: var(--shadow);
+  border-radius: 6px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Campo de texto dentro del buscador */
+.search-box input {
+  border: none;
+  background: none;
+  width: 100%;
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+/* Color del texto de ayuda "Search for a country..." */
+.search-box input::placeholder {
+  color: var(--input-color);
+}
+
+/* Resalta el buscador cuando está activo */
+.search-box:focus-within {
+  outline: 2px solid var(--text-color);
+}
+
+/* Menú desplegable "Filter by Region" */
+.filter-box select {
+  background-color: var(--element-bg);
+  color: var(--text-color);
+  border: none;
+  box-shadow: var(--shadow);
+  border-radius: 6px;
+  padding: 16px 24px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-width: 200px;
+}
+
+/* Efecto hover y focus en el filtro */
+.filter-box select:hover,
+.filter-box select:focus {
+  outline: 2px solid var(--text-color);
+}
+
+/* Mensaje centrado para avisos de carga o búsqueda vacía */
+.status-msg {
+  text-align: center;
+  font-size: 1.1rem;
+  margin: 40px 0;
+}
+
+/* Cuadrícula automática de tarjetas (4 columnas en escritorio, 1 en celular) */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 64px;
+  padding-bottom: 64px;
+}
+
+/* Tarjeta individual de cada país */
+.country-card {
+  background-color: var(--element-bg);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  text-align: left;
+  border: none;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Efecto hover y focus en cada tarjeta (requisito obligatorio del Brief) */
+.country-card:hover,
+.country-card:focus {
+  transform: translateY(-6px);
+  outline: 2px solid var(--text-color);
+}
+
+/* Bandera dentro de la tarjeta */
+.country-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Texto dentro de la tarjeta */
+.card-body {
+  padding: 24px 24px 36px;
+}
+
+/* Nombre del país en la tarjeta */
+.card-body h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* Datos de Population, Region y Capital */
+.card-body p {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+/* Clase para esconder la vista que no se está usando */
+.hidden {
+  display: none;
+}
+
+/* Botón "← Back" (igual a las imágenes 3, 4, 8 y 9) */
+.back-btn {
+  background-color: var(--element-bg);
+  color: var(--text-color);
+  border: none;
+  box-shadow: var(--shadow);
+  padding: 10px 32px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-bottom: 56px;
+}
+
+/* Efecto hover y focus en el botón Back */
+.back-btn:hover,
+.back-btn:focus {
+  outline: 2px solid var(--text-color);
+}
+
+/* Diseño de la pantalla de detalles: bandera a la izquierda y textos a la derecha en escritorio */
+.detail-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 80px;
+  align-items: center;
+  padding-bottom: 64px;
+}
+
+/* Bandera grande de la pantalla de detalles */
+.detail-content img {
+  width: 100%;
+  max-width: 560px;
+  box-shadow: var(--shadow);
+  display: block;
+}
+
+/* Título grande del país en la vista de detalles (ej. "Belgium") */
+.detail-info h2 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+/* Dos columnas de información (izquierda: Native Name a Capital; derecha: TLD a Languages) */
+.detail-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 24px;
+  margin-bottom: 44px;
+}
+
+/* Párrafos de información en detalles */
+.detail-columns p {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+/* Fila de países fronterizos ("Border Countries:") */
+.borders-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botones rectangulares de países fronterizos (ej. France, Germany, Netherlands) */
+.border-btn {
+  background-color: var(--element-bg);
+  color: var(--text-color);
+  border: none;
+  box-shadow: var(--shadow);
+  padding: 6px 22px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* Efecto hover y focus en botones de países fronterizos */
+.border-btn:hover,
+.border-btn:focus {
+  outline: 2px solid var(--text-color);
+}

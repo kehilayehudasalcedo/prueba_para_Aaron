@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Where in the world?</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <h1 class="logo">Where in the world?</h1>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-text">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+  <main class="container">
+    <section id="home-view" aria-label="Countries overview">
+      <div class="controls">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search for a country..." 
+            aria-label="Search for a country"
+          >
+        </div>
+        <div class="filter-box">
+          <select id="region-filter" aria-label="Filter by Region">
+            <option value="">Filter by Region</option>
+            <option value="Africa">Africa</option>
+            <option value="Americas">America</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </div>
+      </div>
+      <p id="status-message" class="status-msg" role="status">Loading countries...</p>
+      <div id="countries-grid" class="countries-grid"></div>
+    </section>
+    <section id="detail-view" class="hidden" aria-label="Country details">
+      <button id="back-btn" class="back-btn" type="button">← Back</button>
+      <div id="country-detail-content" class="detail-content"></div>
+    </section>
+  </main>
+</body>
+</html>
